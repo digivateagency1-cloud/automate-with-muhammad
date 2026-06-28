@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad S. — AI Automation Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: #1e1e2e;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #10b981;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: #1e1e2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 99;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: flex; align-items: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent2);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title-accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin: 1.25rem 0 2rem;
+    line-height: 1.7;
+  }
+  .badge-row {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .badge.green { border-color: var(--accent3); color: var(--accent3); }
+  .badge.cyan { border-color: var(--accent2); color: var(--accent2); }
+  .badge.purple { border-color: var(--accent); color: var(--accent); }
+
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600; font-size: 0.9rem;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO STATS CARD */
+  .hero-stats {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-stats::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-size: 2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+  .upwork-badge {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+  }
+  .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--accent3); flex-shrink: 0; }
+
+  /* ── SECTION STYLES ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 1rem; }
+  .section-desc { color: var(--muted); max-width: 600px; margin-bottom: 3rem; line-height: 1.7; }
+
+  /* ── STACK ── */
+  .stack-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .stack-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .stack-card:hover { border-color: var(--accent); }
+  .stack-category {
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .stack-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tool-tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .project-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .project-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .project-type {
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .project-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .project-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+  .project-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── SERVICES ── */
+  .services-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+  .service-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .service-card:hover { border-color: var(--accent3); }
+  .service-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 200px;
+    background: radial-gradient(ellipse, rgba(124,58,237,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-box h2 { margin-bottom: 1rem; }
+  .contact-box p { color: var(--muted); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── SCROLL LINE ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">muhammad-s / portfolio</span>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#stack">Stack</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding: 0;">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Available for work</div>
+        <h1>AI Automation<br><span class="hero-title-accent">Engineer</span></h1>
+        <p class="hero-subtitle">
+          I build intelligent automation systems that eliminate manual work — voice AI agents, multi-step CRM flows, content pipelines, and lead generation engines using Make.com, n8n, and LLMs.
+        </p>
+        <div class="badge-row">
+          <span class="badge green">✓ 100% Job Success</span>
+          <span class="badge cyan">Top Rated</span>
+          <span class="badge purple">3+ Years Experience</span>
+        </div>
+        <div class="cta-row">
+          <a href="https://www.upwork.com/freelancers/~01f2f622a0497086a5" target="_blank" class="btn btn-primary">Hire on Upwork</a>
+          <a href="#projects" class="btn btn-outline">View Projects ↓</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-stats">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <div class="stat-num">50+</div>
+              <div class="stat-label">Automation Flows Built</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Job Success Score</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">$25/hr</div>
+              <div class="stat-label">Upwork Rate</div>
+            </div>
+          </div>
+          <div class="upwork-badge">
+            <div class="dot-green"></div>
+            <div>
+              <div style="font-weight:600; font-size:0.85rem;">Top Rated on Upwork</div>
+              <div style="color:var(--muted); font-size:0.75rem;">AI Voice Agents · Make.com · n8n · GHL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TECH STACK -->
+<section class="stack-bg" id="stack">
+  <div class="container">
+    <div class="section-label">Tech Stack</div>
+    <h2>Tools I Work With</h2>
+    <p class="section-desc">End-to-end automation using the best platforms in the ecosystem.</p>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-category">Automation Platforms</div>
+        <div class="stack-tools">
+          <span class="tool-tag">Make.com</span>
+          <span class="tool-tag">n8n</span>
+          <span class="tool-tag">Zapier</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-category">Voice AI</div>
+        <div class="stack-tools">
+          <span class="tool-tag">Vapi</span>
+          <span class="tool-tag">Retell AI</span>
+          <span class="tool-tag">ElevenLabs</span>
+          <span class="tool-tag">Twilio</span>
+          <span class="tool-tag">Bland AI</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-category">AI / LLM</div>
+        <div class="stack-tools">
+          <span class="tool-tag">OpenAI</span>
+          <span class="tool-tag">Claude API</span>
+          <span class="tool-tag">Gemini</span>
+          <span class="tool-tag">LangChain</span>
+          <span class="tool-tag">RAG Pipelines</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-category">CRM & Messaging</div>
+        <div class="stack-tools">
+          <span class="tool-tag">GoHighLevel</span>
+          <span class="tool-tag">HubSpot</span>
+          <span class="tool-tag">Airtable</span>
+          <span class="tool-tag">WhatsApp API</span>
+          <span class="tool-tag">Wati</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-category">Data & Integration</div>
+        <div class="stack-tools">
+          <span class="tool-tag">Google Sheets</span>
+          <span class="tool-tag">REST APIs</span>
+          <span class="tool-tag">Webhooks</span>
+          <span class="tool-tag">JSON</span>
+          <span class="tool-tag">Python</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-category">Content & Social</div>
+        <div class="stack-tools">
+          <span class="tool-tag">Buffer</span>
+          <span class="tool-tag">RSS Feeds</span>
+          <span class="tool-tag">DALL-E</span>
+          <span class="tool-tag">Sora</span>
+          <span class="tool-tag">Apify</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Portfolio</div>
+    <h2>Featured Projects</h2>
+    <p class="section-desc">Real automation systems built for real clients — from AI voice receptionists to fully autonomous content pipelines.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🤖</div>
+          <span class="project-type">Voice AI</span>
+        </div>
+        <h3>AI Voice Receptionist for Medical Clinic</h3>
+        <p>Inbound call agent built with Vapi + ElevenLabs that answers 24/7, books appointments via Calendly, and pushes summaries into GHL CRM. Zero missed calls, zero manual follow-up.</p>
+        <div class="project-tags">
+          <span class="project-tag">Vapi</span>
+          <span class="project-tag">ElevenLabs</span>
+          <span class="project-tag">GHL</span>
+          <span class="project-tag">Calendly</span>
+          <span class="project-tag">Make.com</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">📞</div>
+          <span class="project-type">Lead Gen</span>
+        </div>
+        <h3>AI Outbound Calling Agent — Real Estate</h3>
+        <p>Automated outbound calling system using Retell AI that contacts cold leads, qualifies them with dynamic conversation, and books follow-up meetings directly into the agent's calendar.</p>
+        <div class="project-tags">
+          <span class="project-tag">Retell AI</span>
+          <span class="project-tag">n8n</span>
+          <span class="project-tag">HubSpot</span>
+          <span class="project-tag">Twilio</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">⚽</div>
+          <span class="project-type">Content AI</span>
+        </div>
+        <h3>FIFA Wire — Autonomous Sports Content Pipeline</h3>
+        <p>Full Make.com automation that detects trending FIFA World Cup 2026 topics, generates posts via Gemini API, and auto-schedules to X via Buffer. Runs 100% hands-free.</p>
+        <div class="project-tags">
+          <span class="project-tag">Make.com</span>
+          <span class="project-tag">Gemini API</span>
+          <span class="project-tag">Buffer</span>
+          <span class="project-tag">RSS</span>
+          <span class="project-tag">X / Twitter</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🔬</div>
+          <span class="project-type">Multi-Agent</span>
+        </div>
+        <h3>AI Research Orchestrator — Multi-Agent Parallel</h3>
+        <p>Multi-agent research system that runs parallel web searches, synthesizes findings through an LLM orchestrator, and delivers structured reports. ⭐ 5.0 — "Very good AI research orchestrator."</p>
+        <div class="project-tags">
+          <span class="project-tag">LangChain</span>
+          <span class="project-tag">OpenAI</span>
+          <span class="project-tag">n8n</span>
+          <span class="project-tag">Python</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">💬</div>
+          <span class="project-type">WhatsApp AI</span>
+        </div>
+        <h3>WhatsApp Campaign Automation — Wati + Make</h3>
+        <p>End-to-end WhatsApp marketing pipeline integrating Wati with Make.com. Handles broadcast scheduling, template management, and reply routing. ⭐ 5.0 — client verified.</p>
+        <div class="project-tags">
+          <span class="project-tag">Wati</span>
+          <span class="project-tag">Make.com</span>
+          <span class="project-tag">WhatsApp API</span>
+          <span class="project-tag">JSON</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">📊</div>
+          <span class="project-type">CRM Automation</span>
+        </div>
+        <h3>Dubai Real Estate — AI Lead Capture Demo</h3>
+        <p>Lead capture and qualification flow for a real estate agency. Integrates Google Sheets, OpenAI scoring, and CRM push. Auto-assigns leads to agents based on budget and location.</p>
+        <div class="project-tags">
+          <span class="project-tag">Make.com</span>
+          <span class="project-tag">OpenAI</span>
+          <span class="project-tag">Google Sheets</span>
+          <span class="project-tag">GHL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">✍️</div>
+          <span class="project-type">SEO Automation</span>
+        </div>
+        <h3>Elite SEO Blog Automation v2.0</h3>
+        <p>Automated SEO content pipeline: keyword research → outline → full article generation via OpenAI → Google Sheets tracking → CMS publishing. Scales to dozens of articles per week.</p>
+        <div class="project-tags">
+          <span class="project-tag">Make.com</span>
+          <span class="project-tag">OpenAI</span>
+          <span class="project-tag">Google Sheets</span>
+          <span class="project-tag">Gemini</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🛒</div>
+          <span class="project-type">E-commerce AI</span>
+        </div>
+        <h3>AI E-Commerce Chatbot + Make.com Integration</h3>
+        <p>Make.com + Claude API chatbot for an e-commerce brand. Handles product queries, order status lookups, and escalation to human support — all integrated with the store backend.</p>
+        <div class="project-tags">
+          <span class="project-tag">Make.com</span>
+          <span class="project-tag">Claude API</span>
+          <span class="project-tag">Webhooks</span>
+          <span class="project-tag">REST API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🏢</div>
+          <span class="project-type">Agency Ops</span>
+        </div>
+        <h3>Google Form → Trello — Brand Task Automation</h3>
+        <p>Complete task intake and routing system for a marketing agency. Form submissions auto-create Trello cards with correct labels, assignees, and deadlines. 1000+ ops processed.</p>
+        <div class="project-tags">
+          <span class="project-tag">Make.com</span>
+          <span class="project-tag">Google Forms</span>
+          <span class="project-tag">Trello</span>
+          <span class="project-tag">Slack</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="container">
+    <div class="section-label">What I Offer</div>
+    <h2>Services</h2>
+    <p class="section-desc">Specialized automation services for agencies, SaaS companies, and growing businesses.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>AI Voice Agent Development</h3>
+        <p>Inbound & outbound calling agents using Vapi, Retell AI, ElevenLabs. CRM-integrated, human-sounding, 24/7 available.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Make.com & n8n Workflows</h3>
+        <p>Complex multi-step automations connecting your tools. Lead flows, CRM syncs, content pipelines, approval chains.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>CRM & Sales Automation</h3>
+        <p>GoHighLevel, HubSpot, and Airtable integrations. Automated follow-ups, lead scoring, pipeline management.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>AI Content Pipelines</h3>
+        <p>Fully automated SEO blogs, social posting, and news aggregation using OpenAI, Gemini, and scheduling platforms.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>WhatsApp & Messaging Bots</h3>
+        <p>WhatsApp API and Wati integrations for campaigns, customer support bots, and transactional messaging.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>RAG & LLM Integration</h3>
+        <p>Custom AI apps powered by Claude, GPT-4, or Gemini with retrieval-augmented generation for knowledge bases.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="section-label" style="justify-content:center; display:flex;">Let's Work Together</div>
+      <h2>Have a process to automate?</h2>
+      <p>I'll map out exactly how to automate it — and build it fast. No spaghetti workflows, full documentation included.</p>
+      <div class="contact-links">
+        <a href="https://www.upwork.com/freelancers/~01f2f622a0497086a5" target="_blank" class="btn btn-primary">Hire on Upwork →</a>
+        <a href="https://linkedin.com/in/sharif-malik" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="mailto:sharif@example.com" class="btn btn-outline">Email Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Muhammad S. — AI Automation Engineer &nbsp;·&nbsp; Built with GitHub Pages &nbsp;·&nbsp; Pakistan 🇵🇰</p>
+</footer>
+
+</body>
+</html>
